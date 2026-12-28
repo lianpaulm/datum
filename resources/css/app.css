@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* shadcn-vue roles */
+    --color-background: var(--color-surface-canvas);
+    --color-foreground: var(--color-text-primary);
+    --color-card: var(--color-surface-default);
+    --color-card-foreground: var(--color-text-primary);
+    --color-popover: var(--color-surface-default);
+    --color-popover-foreground: var(--color-text-primary);
+    --color-primary: var(--color-action-primary);
+    --color-primary-foreground: var(--color-text-inverse);
+    --color-secondary: var(--color-surface-subtle);
+    --color-secondary-foreground: var(--color-text-primary);
+    --color-muted: var(--color-surface-neutral);
+    --color-muted-foreground: var(--color-text-secondary);
+    --color-accent: var(--color-action-selected-surface);
+    --color-accent-foreground: var(--color-action-selected-text);
+    --color-border: var(--color-border-default);
+    --color-input: var(--color-border-default);
+    --color-ring: var(--color-action-selected-text);
+    --color-sidebar: var(--color-surface-sidebar);
+    --color-sidebar-foreground: var(--color-text-primary);
+    --color-sidebar-primary: var(--color-action-primary);
+    --color-sidebar-primary-foreground: var(--color-text-inverse);
+    --color-sidebar-accent: var(--color-action-selected-surface);
+    --color-sidebar-accent-foreground: var(--color-action-selected-text);
+    --color-sidebar-border: var(--color-border-default);
+    --color-sidebar-ring: var(--color-action-selected-text);
+}
+
+@theme static {
+    /* Keep the existing 6px corners on starter components using rounded-lg. */
+    --radius-lg: 0.375rem;
+    --spacing-project-sidebar: 18.75rem;
+    --container-workspace: 90rem;
+    --container-workspace-content: 57.5rem;
+
+    /* Datum / Colors, Light mode */
+    --color-surface-default: #ffffff;
+    --color-surface-subtle: #f7f6f2;
+    --color-surface-card-footer: #faf9f6;
+    --color-border-default: #dfdbd2;
+    --color-border-subtle: #eae6de;
+    --color-text-primary: #111111;
+    --color-text-secondary: #67635b;
+    --color-action-primary: #b74518;
+    --color-action-selected-text: #9f3914;
+    --color-action-selected-surface: #fae9dd;
+    --color-action-selected-border: #f1d4c2;
+    --color-status-progress-text: #9f3914;
+    --color-status-progress-surface: #fae9dd;
+    --color-status-success-text: #286047;
+    --color-status-success-surface: #eaf3ee;
+    --color-status-archived-text: #555d6b;
+    --color-status-archived-surface: #eff0f3;
+    --color-text-inverse: #ffffff;
+    --color-accent-project-surface: #fae9dd;
+    --color-accent-project-border: #f1d4c2;
+    --color-surface-workspace: #f7f6f2;
+    --color-accent-warm-surface: #f7efe5;
+    --color-accent-warm-border: #f0e6d8;
+    --color-accent-warm-text: #825b34;
+    --color-progress-archived: #7d8697;
+    --color-progress-track: #eae6de;
+    --color-accent-selected-icon: #b74518;
+    --color-status-success-border: #d4e6dd;
+    --color-border-muted: #dfdbd2;
+    --color-status-success-dot: #3e8967;
+    --color-accent-soft-border: #f1d4c2;
+    --color-accent-project-icon: #b74518;
+    --color-progress-active: #d9541e;
+    --color-status-progress-dot: #d9541e;
+    --color-surface-ai-suggestion: #fff4ec;
+    --color-icon-neutral: #767676;
+    --color-surface-ai-accent: #fae9dd;
+    --color-surface-neutral: #f3f0e9;
+    --color-accent-blue-surface: #eaf1fb;
+    --color-accent-blue-border: #e2eaf6;
+    --color-accent-blue-icon: #335988;
+    --color-accent-green-surface: #e8f2ef;
+    --color-accent-green-border: #deebe6;
+    --color-accent-green-icon: #276650;
+    --color-progress-completed: #478069;
+    --color-status-archived-dot: #727b8a;
+    --color-surface-canvas: #ffffff;
+    --color-surface-sidebar: #f7f6f2;
+    --color-surface-marketing: #f3eee3;
+    --color-surface-scrim: #111111;
+
+    /* Functional error colors are outside the Figma collection. */
+    --color-destructive: var(--color-red-700);
+    --color-destructive-foreground: var(--color-text-inverse);
+}
+
+:root {
+    color-scheme: light;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --color-surface-default: #252523;
+    --color-surface-subtle: #252523;
+    --color-surface-card-footer: #222220;
+    --color-border-default: #41413d;
+    --color-border-subtle: #353531;
+    --color-text-primary: #f3eee3;
+    --color-text-secondary: #b9b1a7;
+    --color-action-primary: #b74518;
+    --color-action-selected-text: #f2a278;
+    --color-action-selected-surface: #35241c;
+    --color-action-selected-border: #583626;
+    --color-status-progress-text: #f3aa85;
+    --color-status-progress-surface: #40291f;
+    --color-status-success-text: #90cda9;
+    --color-status-success-surface: #203128;
+    --color-status-archived-text: #b5b8bb;
+    --color-status-archived-surface: #303336;
+    --color-text-inverse: #ffffff;
+    --color-accent-project-surface: #40271c;
+    --color-accent-project-border: #5b3827;
+    --color-surface-workspace: #1e1e1c;
+    --color-accent-warm-surface: #392f23;
+    --color-accent-warm-border: #52422e;
+    --color-accent-warm-text: #ddb487;
+    --color-progress-archived: #838c95;
+    --color-progress-track: #383834;
+    --color-accent-selected-icon: #f08b5e;
+    --color-status-success-border: #365343;
+    --color-border-muted: #4b4b45;
+    --color-status-success-dot: #72b68e;
+    --color-accent-soft-border: #583626;
+    --color-accent-project-icon: #f08b5e;
+    --color-progress-active: #e17442;
+    --color-status-progress-dot: #e17442;
+    --color-surface-ai-suggestion: #2a211c;
+    --color-icon-neutral: #a59b90;
+    --color-surface-ai-accent: #40291f;
+    --color-surface-neutral: #2d2d2a;
+    --color-accent-blue-surface: #202d3b;
+    --color-accent-blue-border: #35465a;
+    --color-accent-blue-icon: #9bbce3;
+    --color-accent-green-surface: #20342b;
+    --color-accent-green-border: #345241;
+    --color-accent-green-icon: #91c8a7;
+    --color-progress-completed: #69a985;
+    --color-status-archived-dot: #9ba1a7;
+    --color-surface-canvas: #1e1e1c;
+    --color-surface-sidebar: #252523;
+    --color-surface-marketing: #1e1e1c;
+    --color-surface-scrim: #000000;
+
+    --color-destructive: var(--color-red-400);
+    --color-destructive-foreground: var(--color-surface-canvas);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html,
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    :where(
+        [data-slot='input'],
+        [data-slot='textarea'],
+        [data-slot='select-trigger']
+    ) {
+        @apply rounded-md border border-input bg-surface-default px-3 text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40;
+    }
+}
