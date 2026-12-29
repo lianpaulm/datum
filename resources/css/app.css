@@ -8,8 +8,8 @@
 
 @theme inline {
     --font-sans:
-        'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
 
     /* shadcn-vue roles */
     --color-background: var(--color-surface-canvas);
@@ -177,11 +177,20 @@
 }
 
 @layer components {
-    :where(
-        [data-slot='input'],
-        [data-slot='textarea'],
-        [data-slot='select-trigger']
-    ) {
+    :where([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
         @apply rounded-md border border-input bg-surface-default px-3 text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40;
+    }
+}
+
+/* Keep compact buttons easy to tap without changing their visible size. */
+@media (pointer: coarse) {
+    [data-button]::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        content: '';
+        transform: translate(-50%, -50%);
     }
 }

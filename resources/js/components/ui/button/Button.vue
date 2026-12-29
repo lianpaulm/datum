@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <Primitive
     data-slot="button"
+    data-button
     :data-variant="variant"
     :data-size="size"
     :as="as"
