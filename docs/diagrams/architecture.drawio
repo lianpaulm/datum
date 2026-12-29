@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="application" name="01 Application architecture">
+    <mxGraphModel page="1" pageScale="1" pageWidth="2460" pageHeight="1640" grid="1" gridSize="10" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="deployment-boundary" value="LARAVEL APPLICATION DEPLOYMENT" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=none;strokeColor=#A6A49C;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontFamily=Helvetica;fontSize=19;fontColor=#57554F;">
+          <mxGeometry x="440" y="190" width="1250" height="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DATUM  /  APPLICATION ARCHITECTURE" vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;align=left;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=27;">
+          <mxGeometry x="60" y="20" width="2200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Solid border = existing framework, configuration or starter functionality     •     Dashed border / line = planned V1 capability&#10;Arrows show request, data or job flow. Status describes implementation, not runtime health." vertex="1" parent="1" style="rounded=0;fillColor=#F5F3EE;strokeColor=#D8D4CC;fontColor=#504D46;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=16;">
+          <mxGeometry x="60" y="85" width="2300" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-bound" value="PRESENTATION  /  browser" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;fontColor=#57554F;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=19;">
+          <mxGeometry x="40" y="225" width="380" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="laravel-bound" value="LARAVEL MONOLITH  /  request process" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;fontColor=#57554F;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=19;">
+          <mxGeometry x="460" y="225" width="1210" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="services-bound" value="PERSISTENCE AND EXTERNAL SERVICES" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;fontColor=#57554F;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=19;">
+          <mxGeometry x="1710" y="225" width="700" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="Vue 3 pages and components&#10;TypeScript" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="80" y="330" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="styles" value="Tailwind CSS&#10;shadcn-vue primitives" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="80" y="500" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="inertia" value="Inertia client&#10;Visits, forms and page props" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="80" y="690" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Laravel routes&#10;Web middleware" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF0E7;strokeColor=#B74518;fontColor=#582C1C;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="520" y="330" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="controllers" value="Controllers / route handlers&#10;Request validation" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF0E7;strokeColor=#B74518;fontColor=#582C1C;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="900" y="330" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="Authorization&#10;Laravel policies / gates" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1300" y="330" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Fortify authentication&#10;Session management" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF0E7;strokeColor=#B74518;fontColor=#582C1C;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="520" y="610" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" value="Project and workflow logic&#10;Resources, export, stage rules" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="900" y="610" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="orm" value="Eloquent&#10;Existing User model" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF0E7;strokeColor=#B74518;fontColor=#582C1C;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1300" y="610" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="jobs" value="Queue worker  /  separate process&#10;File cleanup job planned" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1300" y="1220" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="AI assistance integration&#10;Provider and data flow TBD" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="900" y="900" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mysql" value="MySQL&#10;Configured locally&#10;Application schema planned" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1810" y="330" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="files" value="Local private disk&#10;storage/app/private&#10;Attachment handling planned" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1810" y="710" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" value="External AI provider&#10;Not selected" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1810" y="1100" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="The worker runs as a separate process in the same Laravel application deployment. Database queue and private local disk are configured.&#10;Project workflows, scoped authorization, attachment handling, AI and durable cleanup are planned. Inertia returns pages and props." vertex="1" parent="1" style="rounded=0;fillColor=#F5F3EE;strokeColor=#D8D4CC;fontColor=#504D46;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=16;">
+          <mxGeometry x="60" y="1400" width="2300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="browser" target="inertia" value="uses" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+            <Array as="points">
+              <mxPoint x="50" y="390" />
+              <mxPoint x="50" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="styles" target="browser" value="styles" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="470" />
+              <mxPoint x="230" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="inertia" target="router" value="HTTP request" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="410" y="760" />
+              <mxPoint x="490" y="760" />
+              <mxPoint x="490" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="router" target="controllers" value="dispatch" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="850" y="390" />
+              <mxPoint x="870" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="controllers" target="policy" value="authorize" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1230" y="390" />
+              <mxPoint x="1270" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="router" target="auth" value="authenticate / session" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="480" />
+              <mxPoint x="670" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="controllers" target="domain" value="invoke V1 behavior" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="480" />
+              <mxPoint x="1050" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="domain" target="orm" value="read / write" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1230" y="670" />
+              <mxPoint x="1270" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="orm" target="mysql" value="SQL" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="670" />
+              <mxPoint x="1780" y="670" />
+              <mxPoint x="1780" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="auth" target="mysql" value="database sessions" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="670" />
+              <mxPoint x="880" y="670" />
+              <mxPoint x="880" y="470" />
+              <mxPoint x="1970" y="470" />
+              <mxPoint x="1970" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="domain" target="files" value="private file operations" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="760" />
+              <mxPoint x="1050" y="770" />
+              <mxPoint x="1780" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="domain" target="mysql" value="enqueue cleanup job" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="670" />
+              <mxPoint x="1230" y="480" />
+              <mxPoint x="1970" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="jobs" target="mysql" value="poll database queue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="1280" />
+              <mxPoint x="1790" y="1280" />
+              <mxPoint x="1790" y="490" />
+              <mxPoint x="1970" y="490" />
+              <mxPoint x="1970" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="jobs" target="files" value="delete private files" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="1190" />
+              <mxPoint x="1450" y="860" />
+              <mxPoint x="1970" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="domain" target="ai" value="temporary assistance" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="760" />
+              <mxPoint x="1050" y="870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="ai" target="provider" value="AI request / response" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="1050" />
+              <mxPoint x="1050" y="1160" />
+              <mxPoint x="1780" y="1160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="controllers" target="inertia" value="Inertia page / props" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
+            <Array as="points">
+              <mxPoint x="870" y="390" />
+              <mxPoint x="870" y="590" />
+              <mxPoint x="400" y="590" />
+              <mxPoint x="400" y="660" />
+              <mxPoint x="230" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment" name="02 Development and deployment">
+    <mxGraphModel page="1" pageScale="1" pageWidth="2460" pageHeight="1660" grid="1" gridSize="10" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="windows-boundary" value="WINDOWS" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;fontFamily=Helvetica;fontSize=19;fontColor=#57554F;">
+          <mxGeometry x="40" y="245" width="380" height="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DATUM  /  DEVELOPMENT AND PLANNED DEPLOYMENT" vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;align=left;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=27;">
+          <mxGeometry x="60" y="20" width="2200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Solid = current development environment or configured capability     •     Dashed = planned deployment or unspecified operational choice" vertex="1" parent="1" style="rounded=0;fillColor=#F5F3EE;strokeColor=#D8D4CC;fontColor=#504D46;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=16;">
+          <mxGeometry x="60" y="85" width="2300" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="devbound" value="CURRENT DEVELOPMENT  /  WSL2" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;fontColor=#57554F;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=19;">
+          <mxGeometry x="480" y="245" width="870" height="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="vpsbound" value="PLANNED VPS  /  application deployment" vertex="1" parent="1" style="rounded=1;arcSize=3;fillColor=#FAFAF8;strokeColor=#D2D0C9;fontColor=#57554F;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=19;">
+          <mxGeometry x="1410" y="245" width="990" height="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="devbrowser" value="Windows browser&#10;Development access" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="80" y="420" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="devserver" value="Laravel development server&#10;artisan dev" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF0E7;strokeColor=#B74518;fontColor=#582C1C;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="540" y="390" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="vite" value="Vite development server&#10;Vue assets / hot reload" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="540" y="650" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="Queue worker  /  separate process&#10;artisan dev" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="540" y="940" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="MySQL&#10;configured" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="970" y="390" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="disk" value="Local private disk&#10;configured" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#F7F6F2;strokeColor=#817B70;fontColor=#262622;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="970" y="750" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Browser&#10;Planned deployment access" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EDF3F8;strokeColor=#819DAE;fontColor=#243A47;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="80" y="870" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="HTTPS entry / web server&#10;Deployment details TBD" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1470" y="390" width="360" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="Laravel monolith&#10;Inertia + built Vue assets" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1470" y="650" width="360" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="vworker" value="Queue worker  /  separate process&#10;Supervision TBD" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1470" y="970" width="360" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="vdb" value="MySQL&#10;Placement / backup TBD" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1990" y="390" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="vdisk" value="Private file storage&#10;Placement / backup TBD" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#FBF8F3;strokeColor=#B57951;fontColor=#583F31;dashed=1;dashPattern=7 4;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=17;">
+          <mxGeometry x="1990" y="790" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="The current development environment uses WSL2. The local .env selects MySQL, database sessions and queue, and local private storage.&#10;VPS provisioning, web server, TLS, worker supervision, persistence placement, backups and AI provider remain undecided." vertex="1" parent="1" style="rounded=0;fillColor=#F5F3EE;strokeColor=#D8D4CC;fontColor=#504D46;whiteSpace=wrap;html=0;fontFamily=Helvetica;fontSize=16;">
+          <mxGeometry x="60" y="1370" width="2300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="devbrowser" target="devserver" value="HTTP" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="410" y="480" />
+              <mxPoint x="510" y="480" />
+              <mxPoint x="510" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="devbrowser" target="vite" value="Vite assets / HMR" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="570" />
+              <mxPoint x="230" y="710" />
+              <mxPoint x="510" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="devserver" target="db" value="SQL / sessions / enqueue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-80" as="offset" />
+            <Array as="points">
+              <mxPoint x="870" y="450" />
+              <mxPoint x="940" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="worker" target="db" value="poll database queue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="1000" />
+              <mxPoint x="950" y="1000" />
+              <mxPoint x="950" y="540" />
+              <mxPoint x="1120" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="devserver" target="disk" value="private file operations" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="450" />
+              <mxPoint x="870" y="810" />
+              <mxPoint x="940" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="worker" target="disk" value="future file cleanup" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="1000" />
+              <mxPoint x="870" y="1010" />
+              <mxPoint x="1120" y="1010" />
+              <mxPoint x="1120" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d7" edge="1" parent="1" source="user" target="entry" value="HTTPS" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="410" y="930" />
+              <mxPoint x="520" y="930" />
+              <mxPoint x="520" y="530" />
+              <mxPoint x="1440" y="530" />
+              <mxPoint x="1440" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d8" edge="1" parent="1" source="entry" target="app" value="HTTP requests / responses" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="540" />
+              <mxPoint x="1650" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d9" edge="1" parent="1" source="app" target="vdb" value="SQL / sessions / enqueue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1860" y="720" />
+              <mxPoint x="1960" y="720" />
+              <mxPoint x="1960" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d10" edge="1" parent="1" source="vworker" target="vdb" value="poll database queue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1860" y="1030" />
+              <mxPoint x="1970" y="1030" />
+              <mxPoint x="1970" y="540" />
+              <mxPoint x="2150" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d11" edge="1" parent="1" source="app" target="vdisk" value="private file operations" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="820" />
+              <mxPoint x="1650" y="850" />
+              <mxPoint x="1960" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d12" edge="1" parent="1" source="vworker" target="vdisk" value="file cleanup" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#5B6563;strokeWidth=2;fontFamily=Helvetica;fontSize=14;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=7 4;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1860" y="1030" />
+              <mxPoint x="1860" y="1040" />
+              <mxPoint x="2150" y="1040" />
+              <mxPoint x="2150" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
