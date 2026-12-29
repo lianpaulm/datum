@@ -1,12 +1,17 @@
 import { createInertiaApp } from '@inertiajs/vue3';
 import { initializeTheme } from '@/composables/useAppearance';
-import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue';
+import AppLayout from '@/layouts/AppLayout.vue';
+import AuthLayout from '@/layouts/AuthLayout.vue';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => (name.startsWith('auth/') ? AuthLayout : null),
+    layout: (name) => {
+        if (name === 'Dashboard') return AppLayout;
+        if (name.startsWith('auth/') && name !== 'auth/Login') return AuthLayout;
+        return null;
+    },
     withApp: (app) => {
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
