@@ -45,6 +45,8 @@ Fortify registration and email verification features are disabled in the current
 | POST   | `/projects/{project}/stages/{stage}/skip`       | `projects.stages.skip`     | `ProjectStageSkipController@store`         | Skip optional stage only, redirect                                                  |
 | DELETE | `/projects/{project}/stages/{stage}/resolution` | `projects.stages.reopen`   | `ProjectStageResolutionController@destroy` | Reopen completed or skipped stage, redirect                                         |
 
+Set `projects.owner_id` from the authenticated user. The ownership indexes are `(owner_id, updated_at)` and `(owner_id, archived_at)`. The optional `projects.icon` stores an icon identifier of up to 64 characters. The UI derives its color automatically from the selected icon’s category.
+
 Bind `{stage}` to the project's stage record and validate its fixed stage value. Completion and skipping are independent of navigation. Project name is required, description is optional, and names can repeat. Dashboard remains the existing entry point and can link to or display projects without adding a second project listing route.
 
 ## Stage content

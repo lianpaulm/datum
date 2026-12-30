@@ -234,7 +234,7 @@
         <mxCell vertex="1" parent="1" style="shape=rhombus;html=0;whiteSpace=wrap;rounded=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fillColor=#FAE9DD;strokeColor=#C86B43;fontColor=#6D2D16;strokeWidth=1.4;spacing=3;" id="choice" value="Project action?">
           <mxGeometry x="524" y="492" width="322" height="126" as="geometry" />
         </mxCell>
-        <mxCell vertex="1" parent="1" style="shape=parallelogram;html=0;whiteSpace=wrap;rounded=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fillColor=#FFFFFF;strokeColor=#918A7C;fontColor=#252523;strokeWidth=1.4;spacing=3;size=0.07;" id="new" value="New Project&#10;Enter a name and optional&#10;description">
+        <mxCell vertex="1" parent="1" style="shape=parallelogram;html=0;whiteSpace=wrap;rounded=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fillColor=#FFFFFF;strokeColor=#918A7C;fontColor=#252523;strokeWidth=1.4;spacing=3;size=0.07;" id="new" value="New Project&#10;Enter a name, optional description&#10;and optional icon">
           <mxGeometry x="956" y="509" width="358" height="92" as="geometry" />
         </mxCell>
         <mxCell vertex="1" parent="1" style="shape=rectangle;html=0;whiteSpace=wrap;rounded=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fillColor=#F7F6F2;strokeColor=#BDB7AC;fontColor=#252523;strokeWidth=1.4;spacing=3;" id="open" value="Select an existing project">
