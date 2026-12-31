@@ -126,7 +126,6 @@ test('only owners can archive and restore, and only archived projects can be del
     $this->assertDatabaseMissing('projects', ['id' => $project->id]);
 });
 
-
 test('workspace access requires authentication and supports archived owner projects', function () {
     $owner = User::factory()->create();
     $project = $owner->projects()->create(['name' => 'Archived workspace', 'archived_at' => now()]);

@@ -90,7 +90,7 @@ class ProjectController extends Controller
     public function archive(Request $request, Project $project): RedirectResponse
     {
         $project = $request->user()->projects()->findOrFail($project->id);
-        abort_if($project->archived_at, 409);
+        abort_if($project->archived_at !== null, 409);
         $project->update(['archived_at' => now()]);
 
         return back();
@@ -99,7 +99,7 @@ class ProjectController extends Controller
     public function restore(Request $request, Project $project): RedirectResponse
     {
         $project = $request->user()->projects()->findOrFail($project->id);
-        abort_unless($project->archived_at, 409);
+        abort_unless($project->archived_at !== null, 409);
         $project->update(['archived_at' => null]);
 
         return back();
@@ -108,7 +108,7 @@ class ProjectController extends Controller
     public function destroy(Request $request, Project $project): RedirectResponse
     {
         $project = $request->user()->projects()->findOrFail($project->id);
-        abort_unless($project->archived_at, 409);
+        abort_unless($project->archived_at !== null, 409);
         $project->delete();
 
         return to_route('projects.index');
