@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { ArrowDownWideNarrow, Folder, LayoutGrid, List, Plus, Search } from '@lucide/vue';
+import { ArrowDownWideNarrow, Folder, LayoutGrid, List, Search, X } from '@lucide/vue';
 import { onKeyStroke } from '@vueuse/core';
 import { computed, ref, useTemplateRef } from 'vue';
+import NewProjectDialog from '@/components/NewProjectDialog.vue';
 import ProjectCard from '@/components/ProjectCard.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,7 +23,7 @@ onKeyStroke('/', (event) => {
         event.metaKey ||
         event.altKey ||
         (event.target instanceof HTMLElement &&
-            event.target.closest('input, textarea, [contenteditable], [role="combobox"]'))
+            event.target.closest('[role="dialog"], input, textarea, [contenteditable], [role="combobox"]'))
     )
         return;
     event.preventDefault();
@@ -35,6 +36,10 @@ const visible = computed(() => {
     );
     return sort.value === 'name' ? results.sort((a, b) => a.name.localeCompare(b.name)) : results;
 });
+function clearSearch() {
+    search.value = '';
+    searchInput.value?.$el.focus();
+}
 function clearFilters() {
     search.value = '';
     status.value = 'all';
@@ -50,7 +55,7 @@ function clearFilters() {
                 Manage your software projects from requirements to deployment.
             </p>
         </div>
-        <Button disabled><Plus aria-hidden="true" />New Project</Button>
+        <NewProjectDialog @created="clearFilters" />
     </header>
 
     <div class="mt-8 flex flex-wrap items-center gap-2 border-b border-border-subtle pb-4">
@@ -65,9 +70,21 @@ function clearFilters() {
                 type="search"
                 aria-label="Search projects"
                 placeholder="Search projects…"
-                class="px-10"
+                class="px-10 [&::-webkit-search-cancel-button]:hidden"
             />
+            <Button
+                v-if="search"
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Clear search"
+                class="absolute top-1/2 right-1.5 -translate-y-1/2 text-text-secondary"
+                @click="clearSearch"
+            >
+                <X aria-hidden="true" class="size-4" />
+            </Button>
             <kbd
+                v-else
                 aria-hidden="true"
                 class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border bg-surface-subtle px-1.5 text-xs text-text-secondary"
                 >/</kbd
@@ -80,15 +97,19 @@ function clearFilters() {
                 <SelectItem v-for="(label, key) in projectStatuses" :key="key" :value="key">{{ label }}</SelectItem>
             </SelectContent>
         </Select>
-        <div role="group" aria-label="Project view" class="ml-auto flex gap-1 rounded-md border bg-card p-1">
+        <div
+            role="group"
+            aria-label="Project view"
+            class="ml-auto flex min-h-11 items-center gap-1 rounded-md border bg-card p-0.5"
+        >
             <Button
                 v-for="mode in ['grid', 'list'] as const"
                 :key="mode"
-                size="icon-sm"
+                size="icon"
                 variant="ghost"
                 :aria-label="mode + ' view'"
                 :aria-pressed="view === mode"
-                class="aria-pressed:bg-accent aria-pressed:text-accent-foreground pointer-coarse:size-11"
+                class="aria-pressed:bg-accent aria-pressed:text-accent-foreground"
                 @click="view = mode"
             >
                 <component :is="mode === 'grid' ? LayoutGrid : List" aria-hidden="true" />
@@ -105,7 +126,7 @@ function clearFilters() {
                 }}</span>
             </h2>
             <Select v-model="sort">
-                <SelectTrigger size="sm" aria-label="Sort projects" class="border-0 bg-transparent text-text-secondary"
+                <SelectTrigger aria-label="Sort projects" class="border-0 bg-transparent text-text-secondary"
                     ><ArrowDownWideNarrow class="size-4" /><SelectValue
                 /></SelectTrigger>
                 <SelectContent
@@ -114,15 +135,31 @@ function clearFilters() {
                 >
             </Select>
         </div>
-        <ul v-if="visible.length" :class="['grid gap-4', view === 'grid' && 'md:grid-cols-2']">
+        <ul
+            v-if="visible.length"
+            :class="
+                view === 'grid' ? 'grid gap-4 md:grid-cols-2' : 'divide-y overflow-hidden rounded-lg border bg-card'
+            "
+        >
             <li v-for="project in visible" :key="project.id" class="grid min-w-0">
-                <ProjectCard :project="project" />
+                <ProjectCard :project="project" :list="view === 'list'" />
             </li>
         </ul>
-        <div v-else class="grid justify-items-center gap-3 rounded-lg border bg-card px-4 py-12 text-center">
-            <Folder class="size-6 text-icon-neutral" aria-hidden="true" />
-            <p class="font-medium">{{ projects.length ? 'No matching projects' : 'No projects yet' }}</p>
-            <Button v-if="projects.length" variant="outline" size="sm" @click="clearFilters">Clear filters</Button>
+        <div
+            v-else
+            class="grid justify-items-center gap-3 rounded-lg border border-dashed bg-card px-4 py-11 text-center"
+        >
+            <span
+                class="mb-1 grid size-12 place-items-center rounded-lg border border-action-selected-border bg-action-selected-surface text-action-selected-text"
+            >
+                <Folder class="size-5" aria-hidden="true" />
+            </span>
+            <h3 class="text-lg font-semibold">{{ projects.length ? 'No matching projects' : 'Start your first project' }}</h3>
+            <p v-if="!projects.length" class="mb-2 max-w-sm text-sm leading-5 text-muted-foreground">
+                Plan your software project from discovery to deployment.
+            </p>
+            <Button v-if="projects.length" variant="outline" @click="clearFilters">Clear filters</Button>
+            <NewProjectDialog v-else @created="clearFilters" />
         </div>
     </section>
 </template>

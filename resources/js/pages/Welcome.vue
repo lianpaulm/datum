@@ -32,7 +32,7 @@ const principles = [
 
     <PublicLayout>
         <template #header-action>
-            <Button as-child>
+            <Button size="sm" as-child>
                 <Link :href="page.props.auth.user ? '/projects' : '/login'">
                     {{ page.props.auth.user ? 'Projects' : 'Sign in' }}
                 </Link>
@@ -44,9 +44,7 @@ const principles = [
                 aria-labelledby="welcome-heading"
             >
                 <div class="flex max-w-[540px] flex-col items-start gap-[18px]">
-                    <p class="text-sm leading-5 font-medium text-action-selected-text">
-                        Personal developer workspace
-                    </p>
+                    <p class="text-sm leading-5 font-medium text-action-selected-text">Personal developer workspace</p>
                     <h1
                         id="welcome-heading"
                         class="text-4xl leading-[1.04] font-semibold tracking-[-1.6px] sm:text-[60px] sm:leading-[62px]"
@@ -54,10 +52,10 @@ const principles = [
                         Build with intention.
                     </h1>
                     <p class="max-w-[500px] text-lg leading-[29px] text-text-secondary">
-                        A private workspace to plan software, preserve engineering decisions, and develop with AI —
-                        from first idea to deployment.
+                        A private workspace to plan software, preserve engineering decisions, and develop with AI — from
+                        first idea to deployment.
                     </p>
-                    <Button as-child size="lg">
+                    <Button as-child>
                         <Link :href="page.props.auth.user ? '/projects' : '/login'">
                             Open Workspace
                             <img src="/images/landing/arrow.svg" alt="" width="16" height="16" />

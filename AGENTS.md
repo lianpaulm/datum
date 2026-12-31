@@ -10,6 +10,17 @@ Apply the global engineering guidelines. Datum is a private personal software en
 - Apply `datum-design-system` to all user-facing UI work. Design for desktop productivity with mobile-first Tailwind layouts. Follow its responsive, accessibility, theme, and verification standards, reusing existing primitives and semantic tokens.
 - Run focused checks for the changes. Keep reports brief and cover relevant changes, reasons, verification, and remaining issues.
 
+## Control sizing and focus
+
+- Use shared Button, Input and Select primitives. Defaults are 44px, including icon buttons. Reserve 36px `sm` and `icon-sm` buttons for the landing header.
+- Use default sizing for hero actions, login, dialogs, project pages and account settings. Avoid page-specific control height, padding and focus overrides.
+- Use the shared focus-visible ring convention with semantic tokens in both themes. Preserve keyboard focus, validation states and coarse-pointer touch targets.
+
+## Dropdown interaction
+
+- Use the shared neutral surface for menu and select hover or keyboard highlight in both themes. Use the subtle primary tint only for selected items.
+- Keep dropdown triggers neutral on hover and preserve visible keyboard focus. Use restrained red text and background for destructive menu actions.
+
 ## Skill policy
 
 Select only the skills relevant to the task from this list.

@@ -11,6 +11,7 @@ The following are registered by Laravel and Fortify. `GET` also accepts `HEAD`. 
 | GET           | `/`                                         | `home`                                                               | `Closure (Welcome)`                                       | Welcome page, `web`                                                                                                    |
 | GET | `/dashboard` | `dashboard` | RedirectController | Redirect to `/projects`, authenticated |
 | GET    | `/projects`                                     | `projects.index`           | `ProjectController@index`                  | Owner's projects, Inertia, authenticated                            |
+| POST   | `/projects`                                     | `projects.store`           | `ProjectController@store`                  | Create project and nine stage records atomically, authenticated, redirect to Projects                          |
 | GET / POST    | `/login`                                    | `login` / `login.store`                                              | `AuthenticatedSessionController@create` / `store`          | Sign-in page and submission, guest, login throttle on POST                                                             |
 | POST          | `/logout`                                   | `logout`                                                             | `AuthenticatedSessionController@destroy`                   | End session, authenticated                                                                                             |
 | GET / POST    | `/forgot-password`                          | `password.request` / `password.email`                                | `PasswordResetLinkController@create` / `store`             | Reset request page and submission, guest                                                                               |
@@ -18,8 +19,11 @@ The following are registered by Laravel and Fortify. `GET` also accepts `HEAD`. 
 | POST          | `/reset-password`                           | `password.update`                                                    | `NewPasswordController@store`                              | Reset submission, guest                                                                                                |
 | GET / POST    | `/user/confirm-password`                    | `password.confirm` / `password.confirm.store`                        | `ConfirmablePasswordController@show` / `store`             | Password confirmation, authenticated, POST throttled                                                                   |
 | GET           | `/user/confirmed-password-status`           | `password.confirmation`                                              | `ConfirmedPasswordStatusController@show`                   | JSON confirmation status, authenticated                                                                                |
+| GET | `/settings/profile` | `profile.edit` | Inertia controller | Account page, authenticated |
+| PATCH | `/settings/profile` | `profile.update` | AccountController@updateProfile | Update own name and email, authenticated |
+| PUT | `/settings/password` | `user-password.update` | AccountController@updatePassword | Change own password, authenticated and throttled |
 
-Fortify registration and email verification features are disabled in the current configuration. Account settings (profile edits, signed-in password changes, appearance settings and confirmed account deletion) are deferred. The landing page retains its theme toggle. Framework health, development and signed local-storage routes are excluded from the product route inventory.
+Fortify registration and email verification features are disabled in the current configuration. Account settings support profile and password updates. Theme selection lives in the header. Confirmed account deletion is deferred. Framework health, development and signed local-storage routes are excluded from the product route inventory.
 
 ## Shared behavior and authorization
 
@@ -33,8 +37,6 @@ Fortify registration and email verification features are disabled in the current
 
 | Method | URI                                             | Name                       | Controller action                          | Purpose / response                                                                  |
 | ------ | ----------------------------------------------- | -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- |
-| GET    | `/projects/create`                              | `projects.create`          | `ProjectController@create`                 | New project form, Inertia                                                           |
-| POST   | `/projects`                                     | `projects.store`           | `ProjectController@store`                  | Create project and nine stage records atomically, redirect                          |
 | GET    | `/projects/{project}`                           | `projects.show`            | `ProjectController@show`                   | Open workspace or redirect to selected stage                                        |
 | PATCH  | `/projects/{project}`                           | `projects.update`          | `ProjectController@update`                 | Save project settings and project-level architecture/interface selections, redirect |
 | DELETE | `/projects/{project}`                           | `projects.destroy`         | `ProjectController@destroy`                | Confirmed permanent deletion and cleanup, redirect                                  |

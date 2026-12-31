@@ -1,0 +1,19 @@
+{
+    "folder": "project",
+    "package": "project",
+    "code": "technical",
+    "database": "technical",
+    "globe": "portfolio",
+    "calendar": "project",
+    "briefcase": "portfolio",
+    "shopping-cart": "finance",
+    "layers": "project",
+    "credit-card": "finance",
+    "dollar-sign": "finance",
+    "pie-chart": "finance",
+    "bar-chart": "finance",
+    "trending-up": "finance",
+    "ticket": "technical",
+    "archive": "portfolio",
+    "wallet": "finance"
+}

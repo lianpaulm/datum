@@ -70,12 +70,12 @@ defineProps<{ status?: string; canResetPassword: boolean }>();
                             <Checkbox id="remember" name="remember" />
                             Remember me
                         </Label>
-                        <Button v-if="canResetPassword" as-child variant="text" class="h-11 px-2.5">
+                        <Button v-if="canResetPassword" as-child variant="text">
                             <Link href="/forgot-password">Forgot password?</Link>
                         </Button>
                     </div>
 
-                    <Button type="submit" class="h-11 w-full" :disabled="processing" data-test="login-button">
+                    <Button type="submit" class="w-full" :disabled="processing" data-test="login-button">
                         <Spinner v-if="processing" />
                         Sign in
                     </Button>

@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ProjectStageNumber;
+use App\Http\Requests\StoreProjectRequest;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -51,5 +54,63 @@ class ProjectController extends Controller
             });
 
         return Inertia::render('projects/Index', ['projects' => $projects]);
+    }
+
+    public function store(StoreProjectRequest $request): RedirectResponse
+    {
+        /** @var User $owner */
+        $owner = $request->user();
+
+        DB::transaction(function () use ($owner, $request) {
+            $project = $owner->projects()->create($request->validated());
+
+            foreach (ProjectStageNumber::cases() as $stage) {
+                $project->stages()->create(['stage' => $stage]);
+            }
+        });
+
+        return to_route('projects.index');
+    }
+
+    public function show(Request $request, Project $project): Response
+    {
+        $project = $request->user()->projects()->findOrFail($project->id);
+
+        return Inertia::render('projects/Show', ['project' => $project->only('id', 'name', 'description', 'icon', 'current_stage', 'archived_at')]);
+    }
+
+    public function update(StoreProjectRequest $request, Project $project): RedirectResponse
+    {
+        $project = $request->user()->projects()->findOrFail($project->id);
+        $project->update($request->validated());
+
+        return back();
+    }
+
+    public function archive(Request $request, Project $project): RedirectResponse
+    {
+        $project = $request->user()->projects()->findOrFail($project->id);
+        abort_if($project->archived_at, 409);
+        $project->update(['archived_at' => now()]);
+
+        return back();
+    }
+
+    public function restore(Request $request, Project $project): RedirectResponse
+    {
+        $project = $request->user()->projects()->findOrFail($project->id);
+        abort_unless($project->archived_at, 409);
+        $project->update(['archived_at' => null]);
+
+        return back();
+    }
+
+    public function destroy(Request $request, Project $project): RedirectResponse
+    {
+        $project = $request->user()->projects()->findOrFail($project->id);
+        abort_unless($project->archived_at, 409);
+        $project->delete();
+
+        return to_route('projects.index');
     }
 }
