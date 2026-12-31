@@ -76,7 +76,12 @@ class ProjectController extends Controller
     {
         $project = $request->user()->projects()->findOrFail($project->id);
 
-        return Inertia::render('projects/Show', ['project' => $project->only('id', 'name', 'description', 'icon', 'current_stage', 'archived_at')]);
+        return Inertia::render('projects/Show', [
+            'project' => $project->only('id', 'name', 'description', 'icon', 'current_stage', 'archived_at'),
+            'brief' => $project->brief?->only('problem_statement', 'objectives', 'target_users', 'scope'),
+            'requirements' => $project->requirements()->orderBy('id')->get(['id', 'type', 'description']),
+            'completedStages' => $project->stages()->whereNotNull('completed_at')->orderBy('stage')->toBase()->pluck('stage'),
+        ]);
     }
 
     public function update(StoreProjectRequest $request, Project $project): RedirectResponse

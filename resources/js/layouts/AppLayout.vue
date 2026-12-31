@@ -12,6 +12,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const page = usePage();
+const workspace = computed(() => page.component === 'projects/Show');
+const workspaceProject = computed(() => (page.props.project as { name: string } | undefined)?.name);
 const name = computed(() => page.props.auth.user?.name ?? '');
 const initials = computed(() =>
     name.value
@@ -27,7 +29,10 @@ const initials = computed(() =>
 <template>
     <div class="min-h-svh bg-surface-workspace text-foreground">
         <header class="border-b bg-surface-default">
-            <div class="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-8">
+            <div
+                class="mx-auto flex h-16 items-center justify-between gap-4 px-4 sm:px-8"
+                :class="workspace ? 'max-w-workspace' : 'max-w-[1160px]'"
+            >
                 <div class="flex shrink-0 items-center gap-3.5">
                     <Link
                         href="/projects"
@@ -40,7 +45,16 @@ const initials = computed(() =>
                         <span class="text-xl leading-none font-semibold tracking-[-0.055em]">Datum</span>
                     </Link>
                     <span class="hidden text-border sm:inline" aria-hidden="true">/</span>
-                    <span class="hidden text-sm text-text-secondary sm:inline">Personal workspace</span>
+                    <template v-if="workspace">
+                        <Link href="/projects" class="hidden text-sm text-text-secondary hover:underline sm:inline"
+                            >Projects</Link
+                        >
+                        <span class="hidden text-border sm:inline" aria-hidden="true">/</span>
+                        <span class="hidden max-w-48 truncate text-sm font-medium sm:inline">{{
+                            workspaceProject
+                        }}</span>
+                    </template>
+                    <span v-else class="hidden text-sm text-text-secondary sm:inline">Personal workspace</span>
                 </div>
                 <div class="flex min-w-0 items-center gap-2">
                     <ThemeToggle />
@@ -71,6 +85,8 @@ const initials = computed(() =>
                 </div>
             </div>
         </header>
-        <main class="mx-auto max-w-[1160px] px-4 py-8 sm:px-8 sm:py-12"><slot /></main>
+        <main class="mx-auto" :class="workspace ? 'max-w-workspace' : 'max-w-[1160px] px-4 py-8 sm:px-8 sm:py-12'">
+            <slot />
+        </main>
     </div>
 </template>

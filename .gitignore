@@ -24,12 +24,9 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/.agents/*
-!/.agents/skills/
-/.agents/skills/*
-!/.agents/skills/datum-design-system/
-/.agents/skills/datum-design-system/*
-!/.agents/skills/datum-design-system/SKILL.md
+/.agents/
+/AGENTS.md
+/docs/
 /.amp
 /.claude
 /.codex
