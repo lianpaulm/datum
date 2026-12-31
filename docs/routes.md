@@ -9,7 +9,8 @@ The following are registered by Laravel and Fortify. `GET` also accepts `HEAD`. 
 | Method        | URI                                         | Name                                                                 | Action                                                     | Purpose and middleware                                                                                                 |
 | ------------- | ------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | GET           | `/`                                         | `home`                                                               | `Closure (Welcome)`                                       | Welcome page, `web`                                                                                                    |
-| GET           | `/dashboard`                                | `dashboard`                                                          | `Inertia\Controller`                                       | Hello page with logout, `web`, `auth`                                                                                   |
+| GET | `/dashboard` | `dashboard` | RedirectController | Redirect to `/projects`, authenticated |
+| GET    | `/projects`                                     | `projects.index`           | `ProjectController@index`                  | Owner's projects, Inertia, authenticated                            |
 | GET / POST    | `/login`                                    | `login` / `login.store`                                              | `AuthenticatedSessionController@create` / `store`          | Sign-in page and submission, guest, login throttle on POST                                                             |
 | POST          | `/logout`                                   | `logout`                                                             | `AuthenticatedSessionController@destroy`                   | End session, authenticated                                                                                             |
 | GET / POST    | `/forgot-password`                          | `password.request` / `password.email`                                | `PasswordResetLinkController@create` / `store`             | Reset request page and submission, guest                                                                               |
@@ -32,7 +33,6 @@ Fortify registration and email verification features are disabled in the current
 
 | Method | URI                                             | Name                       | Controller action                          | Purpose / response                                                                  |
 | ------ | ----------------------------------------------- | -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- |
-| GET    | `/projects`                                     | `projects.index`           | `ProjectController@index`                  | Owner's projects with search and status filters, Inertia                            |
 | GET    | `/projects/create`                              | `projects.create`          | `ProjectController@create`                 | New project form, Inertia                                                           |
 | POST   | `/projects`                                     | `projects.store`           | `ProjectController@store`                  | Create project and nine stage records atomically, redirect                          |
 | GET    | `/projects/{project}`                           | `projects.show`            | `ProjectController@show`                   | Open workspace or redirect to selected stage                                        |
@@ -47,7 +47,7 @@ Fortify registration and email verification features are disabled in the current
 
 Set `projects.owner_id` from the authenticated user. The ownership indexes are `(owner_id, updated_at)` and `(owner_id, archived_at)`. The optional `projects.icon` stores an icon identifier of up to 64 characters. The UI derives its color automatically from the selected icon’s category.
 
-Bind `{stage}` to the project's stage record and validate its fixed stage value. Completion and skipping are independent of navigation. Project name is required, description is optional, and names can repeat. Dashboard remains the existing entry point and can link to or display projects without adding a second project listing route.
+Bind `{stage}` to the project's stage record and validate its fixed stage value. Completion and skipping are independent of navigation. Project name is required, description is optional, and names can repeat. The default post-login destination is `/projects`.
 
 ## Stage content
 

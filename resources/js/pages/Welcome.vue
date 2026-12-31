@@ -33,8 +33,8 @@ const principles = [
     <PublicLayout>
         <template #header-action>
             <Button as-child>
-                <Link :href="page.props.auth.user ? '/dashboard' : '/login'">
-                    {{ page.props.auth.user ? 'Dashboard' : 'Sign in' }}
+                <Link :href="page.props.auth.user ? '/projects' : '/login'">
+                    {{ page.props.auth.user ? 'Projects' : 'Sign in' }}
                 </Link>
             </Button>
         </template>
@@ -58,7 +58,7 @@ const principles = [
                         from first idea to deployment.
                     </p>
                     <Button as-child size="lg">
-                        <Link :href="page.props.auth.user ? '/dashboard' : '/login'">
+                        <Link :href="page.props.auth.user ? '/projects' : '/login'">
                             Open Workspace
                             <img src="/images/landing/arrow.svg" alt="" width="16" height="16" />
                         </Link>
