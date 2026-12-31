@@ -38,7 +38,7 @@ const workspaceStages = ['Discovery & Requirements', ...stageNames.slice(1)];
                 <li v-for="(stage, index) in workspaceStages" :key="stage">
                     <Button
                         variant="ghost"
-                        class="h-auto min-h-11 w-full justify-start whitespace-normal text-left"
+                        class="h-auto min-h-11 w-full justify-start text-left whitespace-normal"
                         :class="{ 'bg-action-selected-surface text-action-selected-text': selectedStage === index }"
                         :aria-current="selectedStage === index ? 'step' : undefined"
                         @click="selectedStage = index"

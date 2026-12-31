@@ -154,7 +154,9 @@ function clearFilters() {
             >
                 <Folder class="size-5" aria-hidden="true" />
             </span>
-            <h3 class="text-lg font-semibold">{{ projects.length ? 'No matching projects' : 'Start your first project' }}</h3>
+            <h3 class="text-lg font-semibold">
+                {{ projects.length ? 'No matching projects' : 'Start your first project' }}
+            </h3>
             <p v-if="!projects.length" class="mb-2 max-w-sm text-sm leading-5 text-muted-foreground">
                 Plan your software project from discovery to deployment.
             </p>

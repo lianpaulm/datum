@@ -129,7 +129,11 @@ function chooseIcon(icon: ProjectIcon) {
                                             size="icon"
                                             variant="outline"
                                             class="w-full"
-                                            :class="form.icon === icon ? 'border-action-selected-border bg-accent text-accent-foreground hover:bg-accent' : 'text-muted-foreground'"
+                                            :class="
+                                                form.icon === icon
+                                                    ? 'border-action-selected-border bg-accent text-accent-foreground hover:bg-accent'
+                                                    : 'text-muted-foreground'
+                                            "
                                             :aria-label="icon"
                                             :title="icon"
                                             :aria-pressed="form.icon === icon"

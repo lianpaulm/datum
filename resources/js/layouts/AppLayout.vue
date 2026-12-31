@@ -46,7 +46,11 @@ const initials = computed(() =>
                     <ThemeToggle />
                     <DropdownMenu>
                         <DropdownMenuTrigger as-child>
-                            <Button variant="ghost" class="min-w-0 gap-2 px-1.5" :aria-label="name + ', workspace options'">
+                            <Button
+                                variant="ghost"
+                                class="min-w-0 gap-2 px-1.5"
+                                :aria-label="name + ', workspace options'"
+                            >
                                 <span
                                     class="grid size-8 shrink-0 place-items-center rounded-full border border-action-selected-border bg-action-selected-surface text-xs font-semibold text-action-selected-text"
                                     >{{ initials }}</span
@@ -59,7 +63,9 @@ const initials = computed(() =>
                             <DropdownMenuItem as-child>
                                 <Link href="/settings/profile"><UserRound aria-hidden="true" />Account</Link>
                             </DropdownMenuItem>
-                            <DropdownMenuItem @select="router.post('/logout')"><LogOut aria-hidden="true" />Sign out</DropdownMenuItem>
+                            <DropdownMenuItem @select="router.post('/logout')"
+                                ><LogOut aria-hidden="true" />Sign out</DropdownMenuItem
+                            >
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>

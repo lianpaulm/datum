@@ -149,7 +149,9 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="z-50 w-48" @click.stop>
                 <DropdownMenuItem as-child
-                    ><Link :href="`/projects/${project.id}`"><ArrowRight aria-hidden="true" />Open project</Link></DropdownMenuItem
+                    ><Link :href="`/projects/${project.id}`"
+                        ><ArrowRight aria-hidden="true" />Open project</Link
+                    ></DropdownMenuItem
                 >
                 <DropdownMenuItem @select="editDialog?.openDialog()"
                     ><Pencil aria-hidden="true" />Edit project</DropdownMenuItem
